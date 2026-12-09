@@ -1,0 +1,156 @@
+Mục tiêu 1: Chiếm quyền kiểm soát tài khoản
+	1. Default Credentials
+	2. SQL Injection
+	3. Broken Authentication
+	4. Session Hijacking
+	5. JWT Vulnerabilities
+	6. Password Reset Flaws 
+	7. OAuth Misconfiguration
+	8. Broken Access Control
+IDOR
+
+
+Đầu tiên, chúng ta cần trinh sát. Ở đây đang sử dụng web juice shop nên có nhiều lỗ hổng dễ thấy
+
+Cách trinh sát đầu tiên là DevTool. 
+	• DevTool > Network: sẽ cho một danh sách request mà browser gửi đi , ví dụ request url (endpoint api), request method, status code, request header, response header, request payload, response
+	• DevTool > Application: cho các thông tin quan trọng như Cookies, local storage, session storage, indexeddb, cache storage
+	• DevTool > Sources: các source code được tải ở phía client
+	• DevTool > Console: thông tin runtime
+	• DevTool > Element: thông tin HTML và DOM 
+
+
+
+Thứ 2 (học 9h30)
+05:30-06:00 Dậy, vệ sinh
+06:00-06:30 Ăn sáng
+06:30-08:30 MT
+08:30-09:00 Nghỉ, đi bộ
+09:00-11:00 ĐC
+11:00-11:30 Nghỉ, việc nhà
+11:30-12:00 Ăn trưa
+12:00-12:30 Ngủ trưa
+12:30-13:00 Rửa mặt, chuẩn bị
+13:00-15:00 MT
+15:00-15:30 Nghỉ
+15:30-17:30 ĐC
+17:30-18:30 Chạy bộ hoặc đạp xe
+18:30-19:00 Tắm
+19:00-19:30 Ăn tối
+19:30-21:00 MT
+21:00-21:30 Tổng kết ngày, chuẩn bị đồ
+21:30-22:00 Wind-down
+22:00 Ngủ
+Thứ 3 (học 7h + trường 3h)
+05:30-06:00 Dậy, vệ sinh
+06:00-06:30 Ăn sáng
+06:30-08:30 MT
+08:30-09:00 Nghỉ
+09:00-11:00 ĐC
+11:00-11:30 Nghỉ
+11:30-12:00 Ăn trưa
+12:00-12:30 Ngủ trưa
+12:30-13:00 Rửa mặt, chuẩn bị
+13:00-15:00 MT
+15:00-15:30 Nghỉ, chuẩn bị đồ
+15:30-16:00 Di chuyển
+16:00-19:00 Học trường
+19:00-19:30 Di chuyển về
+19:30-20:00 Ăn tối
+20:00-20:30 Tắm
+20:30-21:30 MT (ôn lại bài vừa học trên lớp)
+21:30-22:00 Wind-down
+22:00 Ngủ
+Thứ 4 (học 6h + trường 3h + gia sư 2h)
+05:30-06:00 Dậy, vệ sinh
+06:00-06:30 Ăn sáng
+06:30-07:00 Di chuyển
+07:00-10:00 Học trường
+10:00-10:30 Di chuyển về
+10:30-12:30 MT
+12:30-13:00 Ăn trưa
+13:00-13:30 Ngủ trưa
+13:30-14:00 Rửa mặt, nghỉ
+14:00-16:00 ĐC
+16:00-16:30 Nghỉ, ăn nhẹ
+16:30-18:30 MT
+18:30-19:00 Ăn tối
+19:00-19:30 Tắm
+19:30-20:00 Chuẩn bị đồ
+20:00-20:30 Di chuyển
+20:30-22:30 Gia sư
+22:30-23:00 Di chuyển về
+23:00 Ngủ (6h30)
+Thứ 5 (học 7h + trường 3h)
+05:30-06:00 Dậy, vệ sinh
+06:00-06:30 Ăn sáng
+06:30-07:00 Di chuyển
+07:00-10:00 Học trường
+10:00-10:30 Di chuyển về
+10:30-12:30 MT
+12:30-13:00 Ăn trưa
+13:00-13:30 Ngủ trưa
+13:30-14:00 Rửa mặt, nghỉ
+14:00-16:00 ĐC
+16:00-16:30 Nghỉ, ăn nhẹ
+16:30-18:30 MT
+18:30-19:00 Ăn tối
+19:00-19:30 Tắm
+19:30-20:30 ĐC (ôn nhẹ, tóm tắt)
+20:30-21:00 Wind-down
+21:00 Ngủ (8h30, bù đêm Thứ 4)
+Thứ 6 (học 5h30 + trường 6h)
+05:30-06:00 Dậy, vệ sinh, ăn sáng nhanh
+06:00-08:00 MT
+08:00-08:30 Nghỉ, ăn nhẹ
+08:30-10:00 ĐC
+10:00-10:30 Nghỉ, đi bộ
+10:30-11:30 MT
+11:30-12:00 Ăn trưa
+12:00-12:30 Ngủ trưa
+12:30-13:00 Di chuyển
+13:00-19:00 Học trường
+19:00-19:30 Di chuyển về
+19:30-20:30 Ăn tối, tắm
+20:30-21:30 MT (ôn lại bài vừa học)
+21:30-22:00 Wind-down
+22:00 Ngủ
+Thứ 7 (học 9h)
+05:30-06:00 Dậy, vệ sinh
+06:00-06:30 Ăn sáng
+06:30-08:30 MT
+08:30-09:00 Nghỉ
+09:00-11:00 ĐC
+11:00-11:30 Nghỉ
+11:30-12:00 Ăn trưa
+12:00-12:30 Ngủ trưa
+12:30-13:00 Rửa mặt, chuẩn bị
+13:00-15:00 MT
+15:00-15:30 Nghỉ
+15:30-17:30 ĐC
+17:30-18:30 Gặp bạn hoặc gia đình, hoặc vận động (không màn hình)
+18:30-19:00 Tắm
+19:00-19:30 Ăn tối
+19:30-20:30 MT (tổng ôn tuần)
+20:30-21:00 Lập kế hoạch tuần sau
+21:00-22:00 Wind-down
+22:00 Ngủ
+Chủ nhật (không học môn trường)
+05:30-06:00 Dậy, vệ sinh
+06:00-06:30 Ăn sáng
+06:30-08:30 Đại học 
+08:30-09:00 Di chuyển
+09:00-11:00 Gia sư
+11:00-11:30 Di chuyển về
+11:30-12:00 Ăn trưa
+12:00-12:30 Ngủ trưa
+12:30-14:30 Đại học
+14:30-15:00 Di chuyển đến sân
+15:00-17:00 Cầu lông
+17:00-17:30 Di chuyển về
+17:30-18:00 Tắm
+18:00-18:30 Ăn tối
+18:30-19:30 Lập kế hoạch tuần mới, nghỉ
+19:30-21:30 VAL
+21:30-22:00 VOD, chuẩn bị ngủ
+22:00 Ngủ

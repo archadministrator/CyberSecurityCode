@@ -1,0 +1,277 @@
+/* ============================================================
+   style.css – SimpleCasino  (dùng chung cho login & register)
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --gold:    #C9A84C;
+  --gold-lt: #E8CC80;
+  --bg:      #0A0A0F;
+  --surface: #12121A;
+  --border:  #2A2A3A;
+  --text:    #E8E4DC;
+  --muted:   #7A7A8C;
+  --danger:  #E05252;
+  --success: #52C97A;
+  --radius:  10px;
+}
+
+/* ── layout ── */
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', sans-serif;
+  color: var(--text);
+  padding: 24px 0;
+  background-image:
+    radial-gradient(ellipse 60% 45% at 50% -8%, rgba(201,168,76,.17) 0%, transparent 70%);
+}
+
+/* ── card ── */
+.card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 48px 40px 40px;
+  box-shadow: 0 0 60px rgba(201,168,76,.07);
+}
+
+/* ── logo ── */
+.logo {
+  text-align: center;
+  margin-bottom: 32px;
+}
+.logo-symbol {
+  font-size: 36px;
+  display: block;
+  margin-bottom: 8px;
+  filter: drop-shadow(0 0 12px rgba(201,168,76,.5));
+}
+.logo h1 {
+  font-family: 'Cinzel', serif;
+  font-size: 22px;
+  letter-spacing: .04em;
+  color: var(--gold);
+}
+.logo p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+/* ── divider ── */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+  margin: 0 0 28px;
+}
+
+/* ── form structure ── */
+.form-row {
+  display: flex;
+  gap: 14px;
+}
+.form-row .form-group { flex: 1; }
+.form-group { margin-bottom: 16px; }
+
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: .05em;
+  margin-bottom: 7px;
+}
+
+/* ── inputs ── */
+.input-wrap { position: relative; }
+
+.input-wrap .icon {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 15px;
+  pointer-events: none;
+  opacity: .5;
+}
+
+.input-wrap .toggle-pw {
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  opacity: .5;
+  color: var(--text);
+  transition: opacity .2s;
+}
+.input-wrap .toggle-pw:hover { opacity: 1; }
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  background: #0D0D14;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 11px 13px 11px 38px;
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201,168,76,.12);
+}
+input.error { border-color: var(--danger); }
+input.valid { border-color: var(--success); }
+
+/* ── error messages ── */
+.error-msg {
+  font-size: 11px;
+  color: var(--danger);
+  margin-top: 4px;
+  display: none;
+}
+.error-msg.visible { display: block; }
+
+/* ── password strength (register only) ── */
+.strength-bar {
+  display: flex;
+  gap: 4px;
+  margin-top: 7px;
+}
+.strength-bar span {
+  flex: 1;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--border);
+  transition: background .3s;
+}
+.strength-label {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* ── remember / forgot row (login only) ── */
+.row-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  cursor: pointer;
+}
+.remember input[type="checkbox"] {
+  width: 15px; height: 15px;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+.forgot {
+  font-size: 13px;
+  color: var(--gold);
+  text-decoration: none;
+  transition: color .2s;
+}
+.forgot:hover { color: var(--gold-lt); }
+
+/* ── terms row (register only) ── */
+.terms-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.terms-row input[type="checkbox"] {
+  width: 15px; height: 15px;
+  margin-top: 2px;
+  accent-color: var(--gold);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.terms-row p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.terms-row a {
+  color: var(--gold);
+  text-decoration: none;
+}
+.terms-row a:hover { color: var(--gold-lt); }
+
+/* ── submit button ── */
+.btn-submit {
+  width: 100%;
+  padding: 13px;
+  background: linear-gradient(135deg, var(--gold) 0%, #A8862E 100%);
+  color: #0A0A0F;
+  font-family: 'Cinzel', serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: opacity .2s, transform .1s;
+}
+.btn-submit:hover  { opacity: .9; }
+.btn-submit:active { transform: scale(.99); }
+.btn-submit:disabled { opacity: .5; cursor: not-allowed; }
+
+/* ── card footer ── */
+.card-footer {
+  text-align: center;
+  margin-top: 22px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.card-footer a {
+  color: var(--gold);
+  text-decoration: none;
+  font-weight: 500;
+}
+.card-footer a:hover { color: var(--gold-lt); }
+
+/* ── toast ── */
+#toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #1E1E2A;
+  border: 1px solid var(--gold);
+  color: var(--gold-lt);
+  padding: 12px 22px;
+  border-radius: 8px;
+  font-size: 13px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s, transform .3s;
+  white-space: nowrap;
+}
+#toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}

@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SimpleCasino – Trải nghiệm đẳng cấp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold:     #C9A84C;
+      --gold-lt:  #E8CC80;
+      --gold-dk:  #8A6B1E;
+      --bg:       #0A0A0F;
+      --surface:  #12121A;
+      --felt:     #0D1F14;
+      --border:   #2A2A3A;
+      --text:     #E8E4DC;
+      --muted:    #7A7A8C;
+      --radius:   12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ════════════════════════════════
+       NAVBAR
+    ════════════════════════════════ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 64px;
+      background: rgba(10,10,15,.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,.12);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo .suit { font-size: 22px; filter: drop-shadow(0 0 6px rgba(201,168,76,.6)); }
+    .nav-logo span {
+      font-family: 'Cinzel', serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: .03em;
+    }
+
+    .nav-actions { display: flex; gap: 12px; align-items: center; }
+
+    .btn-ghost {
+      padding: 8px 20px;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color .2s, color .2s;
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+    .btn-gold {
+      padding: 8px 22px;
+      background: linear-gradient(135deg, var(--gold) 0%, #A8862E 100%);
+      border: none;
+      border-radius: 8px;
+      color: #0A0A0F;
+      font-family: 'Cinzel', serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity .2s;
+    }
+    .btn-gold:hover { opacity: .88; }
+
+    /* ════════════════════════════════
+       HERO
+    ════════════════════════════════ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      padding: 100px 24px 60px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 80% 55% at 50% -5%, rgba(201,168,76,.2) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 40% at 80% 100%, rgba(13,31,20,.8) 0%, transparent 60%);
+    }
+
+    /* floating suit symbols */
+    .suits-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .suit-float {
+      position: absolute;
+      font-size: 120px;
+      opacity: .04;
+      animation: drift 18s ease-in-out infinite;
+      user-select: none;
+    }
+    .suit-float:nth-child(1) { top: 8%;  left: 5%;   animation-delay: 0s;    font-size: 160px; }
+    .suit-float:nth-child(2) { top: 60%; left: 3%;   animation-delay: -4s;   font-size: 90px;  }
+    .suit-float:nth-child(3) { top: 15%; right: 6%;  animation-delay: -8s;   font-size: 140px; }
+    .suit-float:nth-child(4) { top: 65%; right: 4%;  animation-delay: -12s;  font-size: 110px; }
+    .suit-float:nth-child(5) { top: 38%; left: 18%;  animation-delay: -6s;   font-size: 70px;  }
+    .suit-float:nth-child(6) { top: 40%; right: 16%; animation-delay: -10s;  font-size: 80px;  }
+
+    @keyframes drift {
+      0%, 100% { transform: translateY(0px)   rotate(-4deg); }
+      50%       { transform: translateY(-28px) rotate(4deg);  }
+    }
+
+    .hero-content {
+      position: relative;
+      max-width: 720px;
+      animation: heroIn .9s cubic-bezier(.22,1,.36,1) both;
+    }
+    @keyframes heroIn {
+      from { opacity: 0; transform: translateY(32px); }
+      to   { opacity: 1; transform: translateY(0);    }
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--gold);
+      letter-spacing: .12em;
+      margin-bottom: 28px;
+      text-transform: uppercase;
+    }
+    .hero-eyebrow::before,
+    .hero-eyebrow::after {
+      content: '';
+      width: 32px;
+      height: 1px;
+      background: var(--gold);
+      opacity: .5;
+    }
+
+    .hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(44px, 8vw, 88px);
+      font-weight: 900;
+      line-height: 1.0;
+      letter-spacing: -.01em;
+      color: var(--text);
+      margin-bottom: 24px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--gold);
+      display: block;
+    }
+
+    .hero-sub {
+      font-size: 17px;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 500px;
+      margin: 0 auto 40px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-hero-primary {
+      padding: 15px 36px;
+      background: linear-gradient(135deg, var(--gold) 0%, #A8862E 100%);
+      border: none;
+      border-radius: 10px;
+      color: #0A0A0F;
+      font-family: 'Cinzel', serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity .2s, transform .15s;
+      box-shadow: 0 8px 32px rgba(201,168,76,.25);
+    }
+    .btn-hero-primary:hover { opacity: .9; transform: translateY(-2px); }
+
+    .btn-hero-ghost {
+      padding: 15px 36px;
+      background: transparent;
+      border: 1px solid rgba(201,168,76,.4);
+      border-radius: 10px;
+      color: var(--gold-lt);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 400;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color .2s, background .2s;
+    }
+    .btn-hero-ghost:hover { border-color: var(--gold); background: rgba(201,168,76,.06); }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      margin-top: 64px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: 'Cinzel', serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--gold);
+      display: block;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ════════════════════════════════
+       GAMES
+    ════════════════════════════════ */
+    .section-games {
+      padding: 96px 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-heading {
+      font-family: 'Cinzel', serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(26px, 4vw, 40px);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+      margin-bottom: 48px;
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .game-card {
+      background: var(--felt);
+      border: 1px solid rgba(201,168,76,.15);
+      border-radius: 16px;
+      padding: 32px 28px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color .25s, transform .2s;
+      text-decoration: none;
+      display: block;
+    }
+    .game-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,168,76,.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .game-card:hover {
+      border-color: rgba(201,168,76,.5);
+      transform: translateY(-4px);
+    }
+
+    .game-suit {
+      font-size: 44px;
+      display: block;
+      margin-bottom: 16px;
+      line-height: 1;
+    }
+    .game-name {
+      font-family: 'Cinzel', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .game-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .game-tag {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 4px 10px;
+      background: rgba(201,168,76,.1);
+      border: 1px solid rgba(201,168,76,.2);
+      border-radius: 20px;
+      font-size: 11px;
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    /* ════════════════════════════════
+       FEATURES
+    ════════════════════════════════ */
+    .section-features {
+      padding: 96px 24px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .features-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .features-text .section-title { margin-bottom: 20px; }
+    .features-text p {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 440px;
+      margin-bottom: 36px;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .feature-list li {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .feature-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(201,168,76,.08);
+      border: 1px solid rgba(201,168,76,.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .feature-text strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+    .feature-text span {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* big decorative card stack */
+    .card-stack {
+      position: relative;
+      height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .playing-card {
+      position: absolute;
+      width: 160px;
+      height: 220px;
+      border-radius: 14px;
+      border: 1px solid rgba(201,168,76,.25);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px;
+      font-family: 'Cinzel', serif;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .playing-card .c-corner-top { align-self: flex-start; }
+    .playing-card .c-corner-bot { align-self: flex-end; transform: rotate(180deg); }
+    .playing-card .c-center {
+      font-size: 48px;
+      text-align: center;
+      line-height: 1;
+    }
+    .pc-1 {
+      background: #1A1A26;
+      color: var(--gold);
+      transform: rotate(-10deg) translateX(-40px) translateY(10px);
+      z-index: 1;
+    }
+    .pc-2 {
+      background: #0F1A12;
+      color: #52C97A;
+      transform: rotate(4deg) translateX(20px);
+      z-index: 2;
+      border-color: rgba(82,201,122,.2);
+    }
+    .pc-3 {
+      background: #1A1218;
+      color: #E05252;
+      transform: rotate(14deg) translateX(70px) translateY(-8px);
+      z-index: 1;
+      border-color: rgba(224,82,82,.2);
+    }
+
+    /* ════════════════════════════════
+       CTA BANNER
+    ════════════════════════════════ */
+    .cta-banner {
+      padding: 96px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 80% at 50% 50%, rgba(201,168,76,.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta-banner h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(28px, 5vw, 52px);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.15;
+      max-width: 640px;
+      margin: 0 auto 16px;
+    }
+    .cta-banner p {
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 40px;
+    }
+    .cta-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ════════════════════════════════
+       FOOTER
+    ════════════════════════════════ */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+    .footer-logo span:first-child { font-size: 18px; }
+    .footer-logo span:last-child {
+      font-family: 'Cinzel', serif;
+      font-size: 14px;
+      color: var(--gold);
+    }
+    footer p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+    .footer-links a {
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ════════════════════════════════
+       RESPONSIVE
+    ════════════════════════════════ */
+    @media (max-width: 760px) {
+      nav { padding: 0 20px; }
+      .features-inner { grid-template-columns: 1fr; gap: 40px; }
+      .card-stack { display: none; }
+      footer { flex-direction: column; text-align: center; }
+      .hero-stats { gap: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <span class="suit">♠</span>
+      <span>SimpleCasino</span>
+    </a>
+    <div class="nav-actions">
+      <a href="login.html"    class="btn-ghost">Đăng nhập</a>
+      <a href="register.html" class="btn-gold">Đăng ký</a>
+    </div>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="suits-bg" aria-hidden="true">
+      <span class="suit-float">♠</span>
+      <span class="suit-float">♥</span>
+      <span class="suit-float">♦</span>
+      <span class="suit-float">♣</span>
+      <span class="suit-float">♠</span>
+      <span class="suit-float">♥</span>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">Chào mừng đến với</div>
+
+      <h1>
+        Simple<em>Casino</em>
+      </h1>
+
+      <p class="hero-sub">
+        Blackjack, Poker, Roulette — tất cả trong một nền tảng.
+        Đăng ký miễn phí, nhận chip khởi động và bắt đầu chơi ngay hôm nay.
+      </p>
+
+      <div class="hero-actions">
+        <a href="register.html" class="btn-hero-primary">Chơi miễn phí</a>
+        <a href="login.html"    class="btn-hero-ghost">Đã có tài khoản</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num">12,400+</span>
+          <span class="stat-label">Người chơi</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">4</span>
+          <span class="stat-label">Trò chơi</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">24/7</span>
+          <span class="stat-label">Luôn mở cửa</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">100%</span>
+          <span class="stat-label">Miễn phí đăng ký</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── GAMES ── -->
+  <section class="section-games">
+    <p class="section-heading">Sảnh trò chơi</p>
+    <h2 class="section-title">Bốn trò chơi kinh điển</h2>
+
+    <div class="games-grid">
+
+      <a href="register.html" class="game-card">
+        <span class="game-suit">🃏</span>
+        <div class="game-name">Blackjack</div>
+        <div class="game-desc">Đánh bại dealer để chạm 21 — trò chơi của tư duy và may mắn.</div>
+        <span class="game-tag">Phổ biến nhất</span>
+      </a>
+
+      <a href="register.html" class="game-card">
+        <span class="game-suit">♠</span>
+        <div class="game-name">Poker</div>
+        <div class="game-desc">Texas Hold'em kinh điển. Bluff, đọc bài, chiến thắng chiếc nồi lớn.</div>
+        <span class="game-tag">Nhiều người chơi</span>
+      </a>
+
+      <a href="register.html" class="game-card">
+        <span class="game-suit">🎡</span>
+        <div class="game-name">Roulette</div>
+        <div class="game-desc">Đặt cược vào số, màu, hoặc hàng — bánh xe xoay, vận may quyết định.</div>
+        <span class="game-tag">Dễ chơi</span>
+      </a>
+
+      <a href="register.html" class="game-card">
+        <span class="game-suit">🎰</span>
+        <div class="game-name">Slot</div>
+        <div class="game-desc">Kéo cần, khớp biểu tượng — jackpot có thể đến bất cứ lúc nào.</div>
+        <span class="game-tag">Chơi nhanh</span>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ── FEATURES ── -->
+  <section class="section-features">
+    <div class="features-inner">
+
+      <div class="features-text">
+        <p class="section-heading">Tại sao chọn chúng tôi</p>
+        <h2 class="section-title">Sòng bạc trong tầm tay, không cần đặt cọc thật</h2>
+        <p>SimpleCasino là dự án học tập — nơi bạn trải nghiệm đầy đủ cảm giác casino mà không rủi ro tài chính. Toàn bộ chip là ảo, niềm vui là thật.</p>
+
+        <ul class="feature-list">
+          <li>
+            <div class="feature-icon">🔒</div>
+            <div class="feature-text">
+              <strong>Tài khoản bảo mật</strong>
+              <span>Mật khẩu mã hoá, phiên đăng nhập an toàn, dữ liệu người dùng được bảo vệ.</span>
+            </div>
+          </li>
+          <li>
+            <div class="feature-icon">💰</div>
+            <div class="feature-text">
+              <strong>Chip khởi động miễn phí</strong>
+              <span>Nhận ngay 10,000 chip khi đăng ký — không cần thẻ tín dụng, không điều kiện.</span>
+            </div>
+          </li>
+          <li>
+            <div class="feature-icon">📊</div>
+            <div class="feature-text">
+              <strong>Lịch sử & thống kê</strong>
+              <span>Theo dõi từng ván chơi, win rate và số dư chip theo thời gian thực.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- decorative card stack -->
+      <div class="card-stack" aria-hidden="true">
+        <div class="playing-card pc-1">
+          <span class="c-corner-top">A♠</span>
+          <span class="c-center">♠</span>
+          <span class="c-corner-bot">A♠</span>
+        </div>
+        <div class="playing-card pc-2">
+          <span class="c-corner-top">K♣</span>
+          <span class="c-center">♣</span>
+          <span class="c-corner-bot">K♣</span>
+        </div>
+        <div class="playing-card pc-3">
+          <span class="c-corner-top">Q♥</span>
+          <span class="c-center">♥</span>
+          <span class="c-corner-bot">Q♥</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── CTA BANNER ── -->
+  <section class="cta-banner">
+    <h2>Sẵn sàng thử vận may?</h2>
+    <p>Tham gia hàng nghìn người chơi — đăng ký chỉ mất 30 giây.</p>
+    <div class="cta-actions">
+      <a href="register.html" class="btn-hero-primary">Tạo tài khoản</a>
+      <a href="login.html"    class="btn-hero-ghost">Đăng nhập</a>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <a href="index.html" class="footer-logo">
+      <span>♠</span>
+      <span>SimpleCasino</span>
+    </a>
+    <p>© 2026 SimpleCasino. Dự án học tập — không có giá trị tiền thật.</p>
+    <div class="footer-links">
+      <a href="#">Điều khoản</a>
+      <a href="#">Bảo mật</a>
+      <a href="#">Liên hệ</a>
+    </div>
+  </footer>
+
+</body>
+</html>

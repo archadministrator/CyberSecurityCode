@@ -1,0 +1,11 @@
+chess lib
+io lib
+chess.pgn
+
+mainline_moves()
+fen()
+san(move)
+game.board()
+read_game(pgn)
+
+định dạng gửi stockfish là json: {"number", "color", "san", "uci", "fen_before", "fen_after"} đi kèm headers của game

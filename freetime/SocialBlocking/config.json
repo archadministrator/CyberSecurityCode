@@ -1,0 +1,14 @@
+{
+  "domains": [
+    "facebook.com",
+    "youtube.com",
+    "tiktok.com",
+    "instagram.com",
+    "twitter.com",
+    "reddit.com"
+  ],
+  "schedule": {
+    "block_time": "09:00",
+    "unblock_time": "18:00"
+  }
+}
