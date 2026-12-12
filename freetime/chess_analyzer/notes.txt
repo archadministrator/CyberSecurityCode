@@ -2,6 +2,9 @@ chess lib
 io lib
 chess.pgn
 
+
+
+################### B3
 mainline_moves()
 fen()
 san(move)
@@ -9,3 +12,19 @@ game.board()
 read_game(pgn)
 
 định dạng gửi stockfish là json: {"number", "color", "san", "uci", "fen_before", "fen_after"} đi kèm headers của game
+
+
+
+
+
+################# B4
+
+*** Cách stockfish đọc file pgn
+
+info = chess.engine.analyse()
+info[các tham số]
+Chú ý cách tính điểm của hàm score_pos
+
+gọi engine: chess.engine.simpleengine.popen_uci
+phân tích cách khai thách thông tin ván cờ
+

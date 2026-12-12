@@ -30,9 +30,10 @@ def parse_game(pgn):
     return game.headers, moves 
 
 
-pgn = get_last_game(USERNAME)["pgn"]
 
-print(parse_game(pgn)[0])
+if __name__ == "__main__":
+    pgn = get_last_game(USERNAME)["pgn"]
+    print(parse_game(pgn)[0])
 
 
 
